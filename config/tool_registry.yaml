@@ -1,0 +1,33 @@
+population_exposure:
+  description: Estimate population in the flood footprint by polygon area weighting.
+  incident_types: [flood]
+  required_datasets: [population, sample_flood_extent]
+  allowed_parameters: []
+  risk_level: medium
+  confirmation_required: true
+  limitations: Uniform population distribution in each source polygon.
+critical_facilities:
+  description: Select critical facilities intersecting the flood footprint.
+  incident_types: [flood]
+  required_datasets: [critical_facilities, sample_flood_extent]
+  allowed_parameters: []
+  risk_level: medium
+  confirmation_required: true
+  limitations: Facility status and accessibility are not field verified.
+shelter_suitability:
+  description: Rank non-inundated shelter candidates using configured transparent rules.
+  incident_types: [flood]
+  required_datasets: [shelters, sample_flood_extent]
+  allowed_parameters: [safety_buffer_m]
+  parameter_limits: {safety_buffer_m: [0, 5000]}
+  risk_level: high
+  confirmation_required: true
+  limitations: Higher-ranked candidates are not certified safe.
+incident_report:
+  description: Generate an evidence-based situation report from deterministic results.
+  incident_types: [flood]
+  required_datasets: []
+  allowed_parameters: []
+  risk_level: low
+  confirmation_required: false
+  limitations: Decision support only.

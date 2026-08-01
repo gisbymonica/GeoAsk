@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "w1", "ward": "Riverside", "population": 1200 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.59, 12.97],
+            [77.6, 12.97],
+            [77.6, 12.98],
+            [77.59, 12.98],
+            [77.59, 12.97]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "w2", "ward": "Market", "population": 1800 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.6, 12.97],
+            [77.61, 12.97],
+            [77.61, 12.98],
+            [77.6, 12.98],
+            [77.6, 12.97]
+          ]
+        ]
+      }
+    }
+  ]
+}

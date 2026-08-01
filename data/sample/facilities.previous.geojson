@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "facility_id": "f1",
+        "name": "Riverside Hospital",
+        "type": "hospital"
+      },
+      "geometry": { "type": "Point", "coordinates": [77.598, 12.975] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "facility_id": "f2",
+        "name": "Market Fire Station",
+        "type": "fire"
+      },
+      "geometry": { "type": "Point", "coordinates": [77.603, 12.976] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "facility_id": "f3",
+        "name": "North School",
+        "type": "school"
+      },
+      "geometry": { "type": "Point", "coordinates": [77.608, 12.978] }
+    }
+  ]
+}

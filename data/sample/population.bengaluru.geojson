@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","name":"Synthetic population polygons inside demo flood extent","features":[
+{"type":"Feature","properties":{"id":"pop-01","ward":"Riverside North","population":650},"geometry":{"type":"Polygon","coordinates":[[[77.5954,12.9724],[77.6000,12.9724],[77.6000,12.9750],[77.5954,12.9750],[77.5954,12.9724]]]}},
+{"type":"Feature","properties":{"id":"pop-02","ward":"Riverside South","population":800},"geometry":{"type":"Polygon","coordinates":[[[77.6000,12.9724],[77.6046,12.9724],[77.6046,12.9750],[77.6000,12.9750],[77.6000,12.9724]]]}},
+{"type":"Feature","properties":{"id":"pop-03","ward":"Canal North","population":575},"geometry":{"type":"Polygon","coordinates":[[[77.5954,12.9750],[77.6000,12.9750],[77.6000,12.9776],[77.5954,12.9776],[77.5954,12.9750]]]}},
+{"type":"Feature","properties":{"id":"pop-04","ward":"Canal South","population":925},"geometry":{"type":"Polygon","coordinates":[[[77.6000,12.9750],[77.6046,12.9750],[77.6046,12.9776],[77.6000,12.9776],[77.6000,12.9750]]]}}
+]}

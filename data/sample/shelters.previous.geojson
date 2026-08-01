@@ -1,0 +1,35 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "s1",
+        "name": "Community Hall",
+        "capacity": 500,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [77.612, 12.982] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "s2",
+        "name": "Sports Centre",
+        "capacity": 900,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [77.587, 12.985] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "s3",
+        "name": "Library Hall",
+        "capacity": 150,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [77.599, 12.975] }
+    }
+  ]
+}

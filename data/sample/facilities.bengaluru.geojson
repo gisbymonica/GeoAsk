@@ -1,0 +1,12 @@
+{"type":"FeatureCollection","name":"Synthetic facilities in and around demo flood extent","features":[
+{"type":"Feature","properties":{"facility_id":"fac-01","name":"Riverside General Hospital","type":"hospital"},"geometry":{"type":"Point","coordinates":[77.5970,12.9735]}},
+{"type":"Feature","properties":{"facility_id":"fac-02","name":"Canal Fire Station","type":"fire"},"geometry":{"type":"Point","coordinates":[77.6015,12.9745]}},
+{"type":"Feature","properties":{"facility_id":"fac-03","name":"Floodplain Police Post","type":"police"},"geometry":{"type":"Point","coordinates":[77.6033,12.9762]}},
+{"type":"Feature","properties":{"facility_id":"fac-04","name":"East Water Pump","type":"water"},"geometry":{"type":"Point","coordinates":[77.6044,12.9732]}},
+{"type":"Feature","properties":{"facility_id":"fac-05","name":"Riverside Primary School","type":"school"},"geometry":{"type":"Point","coordinates":[77.5984,12.9768]}},
+{"type":"Feature","properties":{"facility_id":"fac-06","name":"North Substation","type":"electrical"},"geometry":{"type":"Point","coordinates":[77.6018,12.9802]}},
+{"type":"Feature","properties":{"facility_id":"fac-07","name":"West Telecom Exchange","type":"communications"},"geometry":{"type":"Point","coordinates":[77.5928,12.9752]}},
+{"type":"Feature","properties":{"facility_id":"fac-08","name":"Market Ambulance Bay","type":"ambulance"},"geometry":{"type":"Point","coordinates":[77.6070,12.9765]}},
+{"type":"Feature","properties":{"facility_id":"fac-09","name":"Community Childcare","type":"childcare"},"geometry":{"type":"Point","coordinates":[77.5980,12.9703]}},
+{"type":"Feature","properties":{"facility_id":"fac-10","name":"East Fuel Depot","type":"fuel"},"geometry":{"type":"Point","coordinates":[77.6078,12.9720]}}
+]}

@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "name": "FEMA_NFHL_sample_houston",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "incident_id": "demo-flood-001",
+        "name": "Predefined flood footprint"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-95.430, 29.696],
+          [-95.415, 29.694],
+          [-95.400, 29.695],
+          [-95.385, 29.696],
+          [-95.370, 29.695],
+          [-95.370, 29.708],
+          [-95.382, 29.709],
+          [-95.395, 29.707],
+          [-95.410, 29.709],
+          [-95.422, 29.708],
+          [-95.430, 29.708],
+          [-95.430, 29.696]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "incident_id": "demo-flood-002",
+        "name": "Predefined flood footprint"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-95.380, 29.720],
+          [-95.368, 29.719],
+          [-95.355, 29.720],
+          [-95.350, 29.720],
+          [-95.350, 29.728],
+          [-95.358, 29.729],
+          [-95.368, 29.728],
+          [-95.378, 29.729],
+          [-95.380, 29.728],
+          [-95.380, 29.720]
+        ]]
+      }
+    }
+  ]
+}

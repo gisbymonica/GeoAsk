@@ -1,0 +1,2 @@
+freshness_days: 365
+dimensions: [data_completeness, data_freshness, spatial_fitness, workflow_validity, operational_verification]
