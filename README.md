@@ -20,7 +20,9 @@ Copy-Item .env.example .env
 uvicorn backend.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000`.
+Open `http://127.0.0.1:8000`. Choose **Plan analysis**, review the proposed tools, then choose **Confirm and execute**. Open the report from the results panel. Set `$env:LLM_PROVIDER = "fallback"` before starting the server to use the key-free planner even if a different provider is configured in `.env`.
+
+The ArcGIS map needs network access and WebGL2. If its SDK cannot load or WebGL2 is unavailable, the bundled Leaflet map displays local evidence without a basemap. Confirmation is a local UI action, not an authenticated approval system.
 
 ### Planner configuration
 
@@ -42,7 +44,7 @@ Gemini creates only a validated analysis plan. Registered Python tools perform a
 
 ## Flood extent input
 
-Paste a valid GeoJSON `Polygon`, `MultiPolygon`, or GeoJSON Feature into **Flood extent (optional)**. If blank, GeoAsk uses `data/sample/flood_extent.geojson`.
+The current demo uses the registered local flood extent at `data/input/flood_extent.geojson`.
 
 ## Test and CLI pipeline
 
@@ -54,3 +56,19 @@ python -m backend.spatial.demo_pipeline --incident sample_flood_extent
 Generated results are written to `outputs/runs/<run_id>/` as WGS84 GeoJSON, `manifest.json`, `summary.json` where applicable, and `report.html`.
 
 All bundled data is synthetic and illustrative. See [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+
+## MVP query support
+
+Supported: affected wards, estimated population exposure, affected hospitals/facilities, shelter candidates, and a combined district briefing. Unsupported requests for routing, travel time, road safety, live hospital beds/status, and live shelter occupancy are explicitly refused rather than inferred.
+
+## Data and provenance
+
+Inputs are fixed local GeoJSON in `data/input/`: `flood_extent`, `population`, `facilities`, `hospitals`, and `shelters`; population polygons provide the current illustrative `ward` grouping. Field mappings, CRS, timestamps, and source classification are in `config/datasets.yaml`. Outputs are WGS84 GeoJSON and each run writes a manifest with sources, operations, assumptions, warnings, counts, and rule-based reliability.
+
+## Demo mode
+
+Use **Load validated demo result** when a local `data/demo_run/` cache is present. Generated cache files are not included in the repository; without them, use the key-free plan and execution workflow instead.
+
+## Limitations and future work
+
+See [LIMITATIONS.md](LIMITATIONS.md). No dynamic downloads, routing, live operational data, or ArcPy/Enterprise services are part of this MVP.

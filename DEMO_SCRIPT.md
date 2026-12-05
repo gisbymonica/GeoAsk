@@ -23,3 +23,7 @@ For a live planning demo set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, and `LLM_M
 ## Future migration
 
 The deterministic tool boundary can later be implemented by ArcPy or ArcGIS Enterprise geoprocessing adapters without changing the user-facing workflow. The current prototype deliberately uses open-source local processing.
+
+## Conference fallback note
+
+If a live Gemini call is unavailable, the UI identifies the actual planner as deterministic fallback. Continue the demo with the same allowlisted workflow or use **Load validated demo result**; do not present cached outputs as live execution.

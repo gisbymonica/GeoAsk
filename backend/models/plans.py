@@ -1,6 +1,6 @@
 from typing import Any
 from pydantic import BaseModel,Field,field_validator
-ALLOWED_TOOLS={'population_exposure','critical_facilities','shelter_suitability','incident_report'}
+ALLOWED_TOOLS={'population_exposure','critical_facilities','shelter_suitability','incident_report','identify_affected_areas','estimate_population_exposure','identify_affected_facilities','rank_shelter_candidates','generate_flood_summary'}
 class PlanStep(BaseModel):
  tool_id:str;datasets:list[str]=Field(default_factory=list);parameters:dict[str,Any]=Field(default_factory=dict)
  @field_validator('tool_id')
