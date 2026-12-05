@@ -1,6 +1,70 @@
-population: {path: data/sample/population.geojson, format: geojson, geometry_type: Polygon, population_field: population, admin_field: ward, data_timestamp: '2025-01-01', source_type: illustrative, source_name: GeoAsk sample population, source_url: Local illustrative dataset, licence: CC0 demonstration data, expected_coverage: Demo district}
-administrative_areas: {path: data/sample/population.geojson, format: geojson, geometry_type: Polygon, data_timestamp: '2025-01-01', source_type: illustrative, source_name: GeoAsk sample wards, source_url: Local illustrative dataset, licence: CC0 demonstration data, expected_coverage: Demo district}
-critical_facilities: {path: data/sample/facilities.geojson, format: geojson, geometry_type: Point, data_timestamp: '2025-06-01', source_type: illustrative, source_name: GeoAsk sample facilities, source_url: Local illustrative dataset, licence: CC0 demonstration data, expected_coverage: Demo district}
-hospitals: {path: data/sample/hospitals.geojson, format: geojson, geometry_type: Point, data_timestamp: '2025-06-01', source_type: illustrative, source_name: GeoAsk sample hospitals, source_url: Local illustrative dataset, licence: CC0 demonstration data, expected_coverage: Demo district}
-shelters: {path: data/sample/shelters.geojson, format: geojson, geometry_type: Point, data_timestamp: '2025-06-01', source_type: illustrative, source_name: GeoAsk sample shelters, source_url: Local illustrative dataset, licence: CC0 demonstration data, expected_coverage: Demo district}
-sample_flood_extent: {path: data/sample/flood_extent.geojson, format: geojson, geometry_type: Polygon, data_timestamp: '2026-07-31', source_type: illustrative, source_name: GeoAsk predefined flood extent, source_url: Local illustrative dataset, licence: CC0 demonstration data, expected_coverage: Demo district}
+flood_extent:
+  path: data/input/flood_extent.geojson
+  format: geojson
+  geometry_type: Polygon
+  role: hazard_extent
+  data_timestamp: '2026-07-31'
+  source_type: illustrative
+  source_name: GeoAsk predefined flood extent
+population:
+  path: data/input/population.geojson
+  format: geojson
+  geometry_type: Polygon
+  role: population_distribution
+  population_field: population
+  admin_field: ward
+  id_field: id
+  data_timestamp: '2025-01-01'
+  source_type: illustrative
+  source_name: GeoAsk sample population
+wards:
+  path: data/input/population.geojson
+  format: geojson
+  geometry_type: Polygon
+  role: administrative_boundaries
+  admin_field: ward
+  data_timestamp: '2025-01-01'
+  source_type: illustrative
+  source_name: Population polygons also provide illustrative ward grouping
+facilities:
+  path: data/input/facilities.geojson
+  format: geojson
+  geometry_type: Point
+  role: critical_facilities
+  id_field: facility_id
+  name_field: name
+  type_field: type
+  data_timestamp: '2025-06-01'
+  source_type: illustrative
+hospitals:
+  path: data/input/hospitals.geojson
+  format: geojson
+  geometry_type: Point
+  role: hospitals
+  id_field: hospital_id
+  name_field: name
+  data_timestamp: '2025-06-01'
+  source_type: illustrative
+shelters:
+  path: data/input/shelters.geojson
+  format: geojson
+  geometry_type: Point
+  role: shelters
+  id_field: shelter_id
+  name_field: name
+  capacity_field: capacity
+  verification_field: verified
+  data_timestamp: '2025-06-01'
+  source_type: illustrative
+
+# Compatibility aliases retained for existing registered tools during MVP stabilization.
+sample_flood_extent:
+  path: data/input/flood_extent.geojson
+  format: geojson
+  geometry_type: Polygon
+  role: hazard_extent
+critical_facilities:
+  path: data/input/facilities.geojson
+  format: geojson
+  geometry_type: Point
+  role: critical_facilities

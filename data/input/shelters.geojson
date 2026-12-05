@@ -1,0 +1,205 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-01",
+        "name": "North Hall",
+        "capacity": 600,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.425, 29.714] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-02",
+        "name": "East Sports Centre",
+        "capacity": 900,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.36, 29.71] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-03",
+        "name": "West College",
+        "capacity": 450,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.44, 29.705] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-04",
+        "name": "South Library",
+        "capacity": 280,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.41, 29.688] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-05",
+        "name": "North School",
+        "capacity": 350,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.405, 29.715] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-06",
+        "name": "East Hall",
+        "capacity": 520,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.34, 29.722] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-07",
+        "name": "West Centre",
+        "capacity": 750,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.445, 29.695] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-08",
+        "name": "South Market",
+        "capacity": 410,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.385, 29.688] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-09",
+        "name": "Northeast Hall",
+        "capacity": 680,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.345, 29.735] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-10",
+        "name": "Northwest Centre",
+        "capacity": 300,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.44, 29.715] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-11",
+        "name": "East Civic",
+        "capacity": 800,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.34, 29.7] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-12",
+        "name": "Southwest Hall",
+        "capacity": 260,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.44, 29.685] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-13",
+        "name": "Bayou Room",
+        "capacity": 150,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.415, 29.699] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-14",
+        "name": "Riverside Hall",
+        "capacity": 200,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.4, 29.703] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-15",
+        "name": "Flood Club",
+        "capacity": 180,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.395, 29.704] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-16",
+        "name": "Transit North",
+        "capacity": 550,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.4, 29.718] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-17",
+        "name": "Far East",
+        "capacity": 700,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.335, 29.705] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-18",
+        "name": "Far West",
+        "capacity": 700,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.45, 29.705] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-19",
+        "name": "Transit South",
+        "capacity": 480,
+        "verified": false
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.375, 29.686] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "shelter_id": "sh-20",
+        "name": "Northeast College",
+        "capacity": 620,
+        "verified": true
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.35, 29.738] }
+    }
+  ]
+}

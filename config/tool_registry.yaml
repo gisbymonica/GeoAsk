@@ -1,33 +1,11 @@
-population_exposure:
-  description: Estimate population in the flood footprint by polygon area weighting.
-  incident_types: [flood]
-  required_datasets: [population, sample_flood_extent]
-  allowed_parameters: []
-  risk_level: medium
-  confirmation_required: true
-  limitations: Uniform population distribution in each source polygon.
-critical_facilities:
-  description: Select critical facilities intersecting the flood footprint.
-  incident_types: [flood]
-  required_datasets: [critical_facilities, sample_flood_extent]
-  allowed_parameters: []
-  risk_level: medium
-  confirmation_required: true
-  limitations: Facility status and accessibility are not field verified.
-shelter_suitability:
-  description: Rank non-inundated shelter candidates using configured transparent rules.
-  incident_types: [flood]
-  required_datasets: [shelters, sample_flood_extent]
-  allowed_parameters: [safety_buffer_m]
-  parameter_limits: {safety_buffer_m: [0, 5000]}
-  risk_level: high
-  confirmation_required: true
-  limitations: Higher-ranked candidates are not certified safe.
-incident_report:
-  description: Generate an evidence-based situation report from deterministic results.
-  incident_types: [flood]
-  required_datasets: []
-  allowed_parameters: []
-  risk_level: low
-  confirmation_required: false
-  limitations: Decision support only.
+identify_affected_areas: {required_datasets: [flood_extent, wards], description: Ward intersection and affected-area percentage.}
+estimate_population_exposure: {required_datasets: [flood_extent, population], description: Area-weighted estimated residential population exposure.}
+identify_affected_facilities: {required_datasets: [flood_extent, hospitals, facilities], description: Facilities intersecting mapped flood extent.}
+rank_shelter_candidates: {required_datasets: [flood_extent, shelters], description: Transparent ranking of non-inundated shelter candidates.}
+generate_flood_summary: {required_datasets: [], description: Combine deterministic capability outputs into a district briefing.}
+
+# Existing application compatibility tools; deterministic MVP tools above are canonical.
+population_exposure: {required_datasets: [population, sample_flood_extent], description: Legacy population exposure adapter.}
+critical_facilities: {required_datasets: [critical_facilities, sample_flood_extent], description: Legacy facility adapter.}
+shelter_suitability: {required_datasets: [shelters, sample_flood_extent], description: Legacy shelter adapter.}
+incident_report: {required_datasets: [], description: Legacy report adapter.}

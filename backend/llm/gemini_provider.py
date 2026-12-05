@@ -24,3 +24,25 @@ def make_plan(query):
  except httpx.TimeoutException as exc:raise GeminiProviderError('Gemini request timed out') from exc
  except (httpx.HTTPError,KeyError,IndexError,TypeError) as exc:raise GeminiProviderError('Gemini provider request failed') from exc
  return AnalysisPlan.model_validate(_extract_json(text))
+
+MVP_SYSTEM_PROMPT = '''You are a workflow planner for a flood-response GIS application.
+You do not perform geospatial analysis.
+You may select tools only from the supplied allowlist.
+The application supports only identifying affected areas, estimating population exposure, identifying affected facilities, ranking shelter candidates, and generating a flood-impact summary.
+You must not generate Python, SQL, shell commands, file paths, output paths or arbitrary GIS operations.
+You must not invent datasets, fields, analysis results, confidence scores, hospital capacity, road status or shelter occupancy.
+When a request requires unsupported information, add it to unsupported_requests.
+Do not describe any facility, shelter, route or area as safe, functioning, damaged or unavailable unless operational information is supplied.
+Return only JSON matching the supplied schema.'''
+def make_mvp_plan(query):
+ from backend.models.planner import PlannerPlan,TOOL_IDS
+ key=os.getenv('GEMINI_API_KEY')
+ if not key:raise GeminiProviderError('GEMINI_API_KEY is required when LLM_PROVIDER=gemini')
+ model=os.getenv('LLM_MODEL','gemini-2.5-flash')
+ prompt={'query':query,'allowlisted_tools':TOOL_IDS,'required_schema':PlannerPlan.model_json_schema()}
+ body={'systemInstruction':{'parts':[{'text':MVP_SYSTEM_PROMPT}]},'contents':[{'role':'user','parts':[{'text':json.dumps(prompt)}]}],'generationConfig':{'responseMimeType':'application/json','temperature':0}}
+ try:
+  r=httpx.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',headers={'x-goog-api-key':key,'Content-Type':'application/json'},json=body,timeout=30);r.raise_for_status();text=r.json()['candidates'][0]['content']['parts'][0]['text']
+ except httpx.TimeoutException as exc:raise GeminiProviderError('Gemini request timed out') from exc
+ except (httpx.HTTPError,KeyError,IndexError,TypeError) as exc:raise GeminiProviderError('Gemini provider request failed') from exc
+ return PlannerPlan.model_validate(_extract_json(text))

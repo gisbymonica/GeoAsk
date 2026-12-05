@@ -1,8 +1,19 @@
-"""Constrained offline planner for the documented demonstration intents."""
-from backend.models.plans import AnalysisPlan, PlanStep
-def parse(query: str) -> AnalysisPlan:
-    q=query.lower(); steps=[PlanStep(tool_id='population_exposure',datasets=['population','sample_flood_extent'])]
-    if any(x in q for x in ('facility','facilities','hospital','critical','school','utility')): steps.append(PlanStep(tool_id='critical_facilities',datasets=['critical_facilities','sample_flood_extent']))
-    if any(x in q for x in ('shelter','evacuat','suitability','rank')): steps.append(PlanStep(tool_id='shelter_suitability',datasets=['shelters','sample_flood_extent']))
-    steps.append(PlanStep(tool_id='incident_report'))
-    return AnalysisPlan(query=query,objective='Assess illustrative flood impacts and candidate response locations.',steps=steps,assumptions=['Predefined demonstration flood footprint is used unless a valid hazard polygon is supplied.','Analysis is decision support and requires human review.'],warnings=['Sample data is illustrative and not operationally verified.'])
+"""Exact, deterministic query-to-workflow mapping for supported MVP flood intents."""
+from backend.models.planner import PlannerPlan,PlannedTool
+ALL=['identify_affected_areas','estimate_population_exposure','identify_affected_facilities','rank_shelter_candidates','generate_flood_summary']
+UNSUPPORTED={'route':'routing','travel':'travel-time analysis','traffic':'routing/live traffic','bed':'live hospital bed availability','capacity':'live hospital or shelter capacity','functioning':'live facility status','occupancy':'live shelter occupancy','safe':'safety or evacuation assurance'}
+def parse(query:str)->PlannerPlan:
+ q=query.lower();unsupported=[label for term,label in UNSUPPORTED.items() if term in q];tools=[]
+ briefing=any(x in q for x in ('summarize','summary','briefing','situation report'))
+ if briefing:tools=ALL.copy()
+ else:
+  if any(x in q for x in ('ward','wards','areas affected','show areas')):tools.append('identify_affected_areas')
+  if any(x in q for x in ('people','population','exposed population','how many')):tools.append('estimate_population_exposure')
+  if any(x in q for x in ('hospital','facility','facilities','critical','substation')):tools.append('identify_affected_facilities')
+  if any(x in q for x in ('shelter','shelters','rank')):tools.append('rank_shelter_candidates')
+ if unsupported:tools=[]
+ warnings=[]
+ if unsupported:warnings.append('Requested routing, live operational status, capacity, occupancy, or safety information is outside the current MVP.')
+ if not tools and not unsupported:warnings.append('The query does not match a supported flood-analysis capability.')
+ objective='Plan deterministic flood-impact analysis using registered local datasets.'
+ return PlannerPlan(objective=objective,tools=[PlannedTool(tool_id=t) for t in tools],assumptions=['Analysis uses the supplied flood extent or registered local flood extent.'],unsupported_requests=unsupported,warnings=warnings)
