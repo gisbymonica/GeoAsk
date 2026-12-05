@@ -33,7 +33,7 @@
     pending.splice(0).forEach(args => add(...args));
   }
   function loadArcGIS() {
-    const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://js.arcgis.com/4.30/esri/themes/dark/main.css'; document.head.append(css);
+    const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://js.arcgis.com/4.30/esri/themes/light/main.css'; document.head.append(css);
     const sdk=document.createElement('script'); sdk.src='https://js.arcgis.com/4.30/';
     sdk.onerror=fallback;
     sdk.onload=()=>{
